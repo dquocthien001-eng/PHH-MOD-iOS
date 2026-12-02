@@ -1,0 +1,30 @@
+name: PHHMOD
+options:
+  bundleIdPrefix: com.phhmod
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: '15.0'
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1,2'
+targets:
+  PHHMOD:
+    type: application
+    platform: iOS
+    sources:
+      - path: PHHMOD
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.phhmod.edition
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PHH MOD
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight'
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight'
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        SWIFT_COMPILATION_MODE: wholemodule
+        COPY_PHASE_STRIP: YES
+        DEBUG_INFORMATION_FORMAT: dwarf
+        DEAD_CODE_STRIPPING: YES
+        STRIP_INSTALLED_PRODUCT: YES
+        MARKETING_VERSION: '4.0.0'
+        CURRENT_PROJECT_VERSION: '4'

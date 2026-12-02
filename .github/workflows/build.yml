@@ -1,0 +1,25 @@
+name: Build PHH MOD IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build unsigned app for iPhone
+        run: |
+          xcodebuild -project PHHMOD.xcodeproj -scheme PHHMOD -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/PHHMOD.app out/Payload/
+          cd out && zip -qry ../PHH_MOD_unsigned.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PHH_MOD_unsigned_IPA
+          path: PHH_MOD_unsigned.ipa

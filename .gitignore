@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+*.p8
+*.pem
+build/
+out/
+*.ipa
+*.xcodeproj/
+
+*.bak
